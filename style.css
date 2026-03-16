@@ -1,0 +1,157 @@
+/* --- Reset & Base Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #fff5f6; /* Pink super super pastel */
+    font-family: 'Poppins', sans-serif; /* Font bersih */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    transition: background-color 1.5s ease;
+}
+
+/* --- Ornamen Bunga (Estetik) --- */
+/* Gunakan simbol emoji sebagai representasi bunga estetik, 
+   atau kamu bisa menggantinya dengan URL gambar SVG nanti */
+.floral-frame {
+    position: fixed;
+    font-size: 15rem;
+    opacity: 0.1; /* Sangat transparan */
+    z-index: 1;
+    color: #e2a9b0; /* Warna Rose Gold Pudar */
+}
+
+.floral-frame::before {
+    content: '🌿'; /* Atau gunakan gambar floral SVG */
+}
+
+.top-left {
+    top: -50px;
+    left: -50px;
+    transform: rotate(135deg);
+}
+
+.bottom-right {
+    bottom: -50px;
+    right: -50px;
+    transform: rotate(-45deg);
+}
+
+/* --- Container & Card --- */
+.container {
+    text-align: center;
+    z-index: 10;
+    width: 90%;
+    max-width: 500px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.6); /* Transparan */
+    backdrop-filter: blur(10px); /* Efek Kaca Blur */
+    -webkit-backdrop-filter: blur(10px);
+    padding: 3rem 2rem;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 15px 35px rgba(226, 169, 176, 0.2); /* Shadow Rose Gold */
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+    transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Munculkan kartu dengan halus */
+.card.show {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Typography --- */
+.sub-title {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #888;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+}
+
+.main-title {
+    font-family: 'Playfair Display', serif; /* Font Serif Elegant */
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #b36b74; /* Deep Rose Gold */
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.divider {
+    width: 50px;
+    height: 2px;
+    background-color: #e2a9b0;
+    margin: 0 auto 2rem auto;
+}
+
+#typed-text-container {
+    min-height: 120px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #555;
+    font-weight: 300;
+}
+
+/* Kursor berkedip lebih halus */
+#cursor {
+    font-size: 1.2rem;
+    color: #e2a9b0;
+    animation: blink 0.8s infinite;
+    margin-left: 2px;
+}
+
+/* --- Tombol Estetik --- */
+#btn-open {
+    background: linear-gradient(135deg, #e2a9b0 0%, #b36b74 100%);
+    color: white;
+    border: none;
+    padding: 18px 40px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 20px rgba(179, 107, 116, 0.3);
+    transition: all 0.3s ease;
+}
+
+#btn-open:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(179, 107, 116, 0.4);
+}
+
+/* --- Keyframes & Animasi Tambahan --- */
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* Confetti Premium (Rose Gold & Gold) */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    z-index: 5;
+    animation: fall Premium 4s linear forwards;
+}
+
+@keyframes fallPremium {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
